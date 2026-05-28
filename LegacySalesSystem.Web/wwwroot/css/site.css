@@ -1,0 +1,235 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "MS UI Gothic", "Yu Gothic", sans-serif;
+    background-color: #d3d3d3;
+    color: #000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+    flex: 1;
+}
+
+.status-bar {
+    background-color: #000080;
+    color: white;
+    padding: 6px 16px;
+    font-size: 12px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+/* Main Menu */
+.menu-title {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    padding: 30px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #888;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+.menu-btn {
+    padding: 40px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #f0f0f0;
+    border: 2px solid #999;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+    transition: background-color 0.2s;
+}
+
+.menu-btn:hover {
+    background-color: #d0d0d0;
+    border-color: #666;
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #888;
+}
+
+.page-header h1 {
+    font-size: 22px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 8px 24px;
+    font-size: 14px;
+    border: 1px solid #666;
+    border-radius: 4px;
+    background-color: #e0e0e0;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+}
+
+.btn:hover {
+    background-color: #ccc;
+}
+
+.btn-primary {
+    background-color: #0066cc;
+    color: white;
+    border-color: #0055aa;
+}
+
+.btn-primary:hover {
+    background-color: #0055aa;
+}
+
+.btn-back {
+    padding: 6px 16px;
+    background-color: #d0d0d0;
+    border: 1px solid #888;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #000;
+    font-size: 13px;
+}
+
+.btn-back:hover {
+    background-color: #bbb;
+}
+
+/* Tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border: 1px solid #999;
+}
+
+.data-table th {
+    background-color: #333;
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #ccc;
+    font-size: 13px;
+}
+
+.data-table tr:hover {
+    background-color: #e8f0fe;
+}
+
+.data-table .status-paid {
+    color: #006600;
+    font-weight: bold;
+}
+
+.data-table .status-unpaid {
+    color: #cc0000;
+    font-weight: bold;
+}
+
+/* Form */
+.form-panel {
+    background-color: #f5f5f5;
+    border: 1px solid #999;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+
+.form-row label {
+    min-width: 100px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-row input, .form-row select {
+    padding: 6px 8px;
+    border: 1px solid #888;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.form-row .field-value {
+    font-size: 14px;
+    color: #333;
+}
+
+/* Total bar */
+.total-bar {
+    text-align: right;
+    padding: 10px 20px;
+    background-color: #000;
+    color: #ff0;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}
+
+/* Action bar */
+.action-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* Nav link */
+.nav-link {
+    display: inline-block;
+    padding: 6px 16px;
+    background-color: #e0e0e0;
+    border: 1px solid #888;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #000;
+    font-size: 13px;
+}
+
+.nav-link:hover {
+    background-color: #ccc;
+}
+
+/* Error */
+.error-msg {
+    background-color: #fff0f0;
+    border: 1px solid #cc0000;
+    color: #cc0000;
+    padding: 10px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}

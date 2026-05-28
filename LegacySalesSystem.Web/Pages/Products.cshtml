@@ -1,0 +1,39 @@
+@page
+@model ProductsModel
+@{
+    ViewData["Title"] = "商品マスタ一覧";
+}
+
+<div class="page-header">
+    <h1>商品マスタ一覧</h1>
+    <a class="nav-link" href="/">戻る</a>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="error-msg">@Model.ErrorMessage</div>
+}
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>コード</th>
+            <th>商品名</th>
+            <th>規格</th>
+            <th>単価</th>
+            <th>在庫</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td>@p.Code</td>
+                <td>@p.Name</td>
+                <td>@p.Spec</td>
+                <td>@p.Price.ToString("N0")</td>
+                <td>@p.Stock</td>
+            </tr>
+        }
+    </tbody>
+</table>

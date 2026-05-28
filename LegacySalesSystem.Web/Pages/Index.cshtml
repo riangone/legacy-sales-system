@@ -1,0 +1,16 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "メインメニュー";
+}
+
+<div class="menu-title">【 メインメニュー 】</div>
+
+<div class="menu-grid">
+    <a class="menu-btn" href="/Customers">得意先マスタ保守 (&M)</a>
+    <a class="menu-btn" href="/Products">商品マスタ保守 (&P)</a>
+    <a class="menu-btn" href="/Estimates">見積データ入力 (&E)</a>
+    <a class="menu-btn" href="/Sales">売上データ入力 (&S)</a>
+    <a class="menu-btn" href="/Invoices">請求一覧・発行 (&I)</a>
+    <a class="menu-btn" href="#" onclick="return false;" style="color:#888;">システム終了 (ESC)</a>
+</div>

@@ -1,0 +1,76 @@
+@page "/Estimates"
+@model EstimatesModel
+@{
+    ViewData["Title"] = "見積伝票入力";
+}
+
+<div class="page-header">
+    <h1>見積伝票入力</h1>
+    <div>
+        <form method="get" style="display:inline;">
+            <input type="text" name="slipNo" placeholder="見積番号" style="padding:4px 8px;width:120px;font-size:13px;" />
+            <button type="submit" class="btn">検索</button>
+        </form>
+        <a class="nav-link" href="/" style="margin-left:8px;">戻る</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="error-msg">@Model.ErrorMessage</div>
+}
+
+<div class="form-panel">
+    <div class="form-row">
+        <label>見積番号:</label>
+        <span class="field-value">@Model.Header.SlipNo</span>
+    </div>
+    <div class="form-row">
+        <label>見積日付:</label>
+        <span class="field-value">@Model.Header.MitsumoriDate</span>
+    </div>
+    <div class="form-row">
+        <label>得意先:</label>
+        <span class="field-value">@Model.Header.TokuisakiCode @Model.Header.TokuisakiName</span>
+    </div>
+    <div class="form-row">
+        <label>有効期限:</label>
+        <span class="field-value">@Model.Header.ExpiryDate</span>
+    </div>
+</div>
+
+<h3 style="margin-bottom:10px;">見積明細</h3>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>行</th>
+            <th>商品コード</th>
+            <th>商品名</th>
+            <th>単価</th>
+            <th>数量</th>
+            <th>金額</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Details.Count == 0)
+        {
+            <tr>
+                <td colspan="6" style="text-align:center;color:#888;">明細データがありません</td>
+            </tr>
+        }
+        @foreach (var d in Model.Details)
+        {
+            <tr>
+                <td>@d.LineNo</td>
+                <td>@d.ShohinCode</td>
+                <td>@d.ShohinName</td>
+                <td style="text-align:right;">@d.UnitPrice.ToString("N0")</td>
+                <td style="text-align:right;">@d.Quantity</td>
+                <td style="text-align:right;">@d.Amount.ToString("N0")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="total-bar">合計金額: @Model.TotalAmount.ToString("N0") 円</div>

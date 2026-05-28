@@ -1,0 +1,55 @@
+@page
+@model InvoicesModel
+@{
+    ViewData["Title"] = "請求一覧・発行";
+}
+
+<div class="page-header">
+    <h1>請求一覧・発行</h1>
+    <div>
+        <form method="post" style="display:inline;">
+            <button type="submit" asp-page-handler="Refresh" class="btn">更新 (F5)</button>
+        </form>
+        <a class="nav-link" href="/" style="margin-left:8px;">戻る</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="error-msg">@Model.ErrorMessage</div>
+}
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>請求番号</th>
+            <th>請求日</th>
+            <th>得意先コード</th>
+            <th>得意先名</th>
+            <th>合計金額</th>
+            <th>状態</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var inv in Model.Invoices)
+        {
+            <tr>
+                <td>@inv.SeikyuNo</td>
+                <td>@inv.SeikyuDate</td>
+                <td>@inv.TokuisakiCode</td>
+                <td>@inv.TokuisakiName</td>
+                <td style="text-align:right;">@inv.TotalAmount.ToString("N0")</td>
+                <td>
+                    @if (inv.Status == 1)
+                    {
+                        <span class="status-paid">入金済</span>
+                    }
+                    else
+                    {
+                        <span class="status-unpaid">未入金</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
